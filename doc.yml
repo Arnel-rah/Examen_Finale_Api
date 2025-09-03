@@ -1,1 +1,67 @@
 
+openapi: 3.0.3
+info:
+  title: STD24183
+  description: "This is a specification of STD24183"
+  version: "1.0.0"
+
+servers: 
+  - url: 'http://localhost:8000'
+paths:
+  /health:
+    get:
+      summary: Retourne texte brute OK
+      description: Retourne "OK"
+      responses:
+        '200':
+          description: Réponse réussie
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: OK
+
+  /phones:
+    post:
+      tags:
+        - Phone
+      summary: Créer une liste de Phone
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Phone"
+      responses:
+        "201":
+          description: Créé
+
+    get:
+      tags:
+        - Phone
+      summary: Liste de Phone Créer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Phone"
+
+components:
+  schemas:
+    Phone:
+      type: object
+      properties:
+        identifier:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+        characteristics:
+          type: object
+
+      
